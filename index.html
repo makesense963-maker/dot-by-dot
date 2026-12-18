@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Dot by Dot</title>
+<meta name="claude:search" content="An interactive 3D website that teaches data analysis and AI to beginners. Thousands of glossy beads rearrange into a name, bar charts, a fitted line, clusters, a live neural network and a next-word guesser as you scroll. Includes a SQL practice lab, an eight-week study plan and a quiz. A playful course, explorable explanation or learning playground.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@700;800&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="stage" aria-hidden="true"></canvas><div id="labels" aria-hidden="true"></div>
+<header><a class="logo" href="#top">Dot by Dot</a><nav aria-label="Lessons"><div id="string"></div><a href="#lab">Practice</a><a href="#plan">Plan</a><a href="#quiz">Quiz</a></nav></header>
+<main>
+<section class="hero" id="top"><div><h1>Learn data and AI by moving it around</h1><div><p>Seven short lessons you play with, real SQL practice and an eight-week plan. No maths or coding needed to begin.</p>
+<form class="name" id="nameform"><input id="name" maxlength="12" autocomplete="off" placeholder="Type your name" aria-label="Your name"><button class="btn">Build it</button></form></div></div></section>
+
+<section class="ch" id="raw"><div><h2>Data is just things that happened</h2><p>A small café sold drinks for twelve weeks. Each bead here is a handful of cups. In a heap they tell you nothing. Choose one thing to sort by and they begin to speak.</p>
+<div class="row" id="rawc"></div><p class="say" id="rawsay" aria-live="polite">Right now it is a heap. Pick a way to sort it.</p>
+<details><summary>Do it in Excel, SQL and Python</summary><dl><dt>Excel</dt><dd><code>Select the table, then Data, Sort</code></dd><dt>SQL</dt><dd><code>SELECT * FROM sales ORDER BY drink;</code></dd><dt>Python</dt><dd><code>df.sort_values('drink')</code></dd></dl></details></div></section>
+<section class="ch" id="clean"><div><h2>Real data arrives broken</h2><p>Each row is one day, each bead one cell. Three things are wrong: a row was entered twice, some cells are empty, and one number is impossible. Analysts spend a lot of their time right here, because a wrong input gives a confident wrong answer.</p>
+<div class="row" id="cleanc"></div><p class="say" id="cleansay" aria-live="polite">Look for the white row, the gaps and the giant.</p>
+<details><summary>Do it in Excel, SQL and Python</summary><dl><dt>Excel</dt><dd><code>Data, Remove Duplicates; then filter for blanks</code></dd><dt>SQL</dt><dd><code>SELECT DISTINCT * FROM sales WHERE cups IS NOT NULL;</code></dd><dt>Python</dt><dd><code>df.drop_duplicates().dropna(subset=['cups'])</code></dd></dl></details></div></section>
+<section class="ch" id="bars"><div><h2>Grouping turns rows into answers</h2><p>Put matching rows together, add them up, and compare. This one move, called group by, answers most questions a business asks. In Excel it is a pivot table.</p>
+<div class="row" id="barsc"></div><p class="say" id="barssay" aria-live="polite"></p>
+<div class="nums"><div><b id="mean"></b>average daily cups</div><div><b id="median"></b>middle day (median)</div></div>
+<div class="row"><button class="chip" id="party" aria-pressed="false">Add one 5,000-cup wedding order</button></div><p id="meansay">Add the order and watch which number panics.</p>
+<details><summary>Do it in Excel, SQL and Python</summary><dl><dt>Excel</dt><dd><code>Insert, PivotTable: drink in Rows, cups in Values</code></dd><dt>SQL</dt><dd><code>SELECT drink, SUM(cups) FROM sales GROUP BY drink;</code></dd><dt>Python</dt><dd><code>df.groupby('drink')['cups'].sum()</code></dd></dl></details></div></section>
+<section class="ch" id="fit"><div><h2>Machine learning is fitting a line</h2><p>Each bead is a day: further right is hotter, higher is more lassi sold. Move the line until the gaps shrink. Then let the machine try. It does what you did: nudge, check the error, nudge again.</p>
+<label class="sl" for="slope">Tilt<input type="range" id="slope" min="-3" max="6" step="0.05" value="-0.6"></label>
+<label class="sl" for="icept">Height<input type="range" id="icept" min="0" max="80" step="0.5" value="48"></label>
+<div class="nums"><div><b id="err"></b>cups off, on a typical day</div><div><b id="best">?</b>your best so far</div></div>
+<div class="row"><button class="btn" id="learn">Let the machine learn it</button></div><p class="say" id="fitsay" aria-live="polite">Start with the tilt. Do hot days sell more lassi, or less?</p>
+<details><summary>Do it in Excel, SQL and Python</summary><dl><dt>Excel</dt><dd><code>=SLOPE(cups, temp) and =INTERCEPT(cups, temp)</code></dd><dt>SQL</dt><dd><code>SELECT temp, AVG(cups) FROM sales WHERE drink = 'Lassi' GROUP BY temp;</code></dd><dt>Python</dt><dd><code>LinearRegression().fit(df[['temp']], df['cups'])</code></dd></dl></details></div></section>
+<section class="ch" id="groups"><div><h2>Some patterns have no label</h2><p>Here are 600 made-up customers, placed by how often they visit, how much they spend and how late they come. Nobody told the computer what types exist. The gold centres find them: every bead joins its nearest centre, then each centre moves to the middle of its beads.</p>
+<div class="row" id="kc"></div><div class="row"><button class="btn" id="kstep">Take one step</button><button class="btn two" id="kshuf">Scatter the centres</button></div><p class="say" id="ksay" aria-live="polite">How many groups do you see? Choose that many centres, then take a step.</p>
+<details><summary>Do it in Excel, SQL and Python</summary><dl><dt>Excel</dt><dd><code>No built-in version. Use Python for this one</code></dd><dt>SQL</dt><dd><code>Usually done after SQL has pulled the data</code></dd><dt>Python</dt><dd><code>KMeans(n_clusters=4).fit_predict(df)</code></dd></dl></details></div></section>
+<section class="ch" id="net"><div><h2>A neural network bends space</h2><p>A straight line cannot separate gold from blue here. A neural network can, by combining many small bends. This one is really training in your browser. The sheet is what it believes at every spot: high for gold, low for blue.</p>
+<div class="row" id="netc"></div><svg id="netsvg" role="img" aria-label="The network: 2 inputs, two layers of 8 neurons, 1 output. Thicker lines are stronger connections."></svg>
+<div class="nums"><div><b id="acc"></b>beads placed correctly</div><div><b id="ep"></b>rounds of practice</div></div>
+<div class="row"><button class="btn" id="train">Start training</button><button class="btn two" id="forget">Forget everything</button></div><p class="say" id="netsay" aria-live="polite">Before training it is guessing.</p>
+<details><summary>Do it in Excel, SQL and Python</summary><dl><dt>Excel</dt><dd><code>Not the right tool for this</code></dd><dt>SQL</dt><dd><code>Not the right tool for this</code></dd><dt>Python</dt><dd><code>MLPClassifier(hidden_layer_sizes=(8, 8)).fit(X, y)</code></dd></dl></details></div></section>
+<section class="ch" id="words"><div><h2>A chatbot guesses the next word</h2><p>Models like ChatGPT and Claude write one small piece at a time, scoring what could come next. This toy does the same, having read only 30 short sentences. Real ones read vastly more text and look back over the whole conversation.</p>
+<p id="sentence" aria-live="polite"></p><label class="sl" for="temp"><span>Boldness: <span id="tempv"></span></span><input type="range" id="temp" min="0.2" max="2.5" step="0.1" value="1"></label>
+<div class="row"><button class="btn" id="next">Add the next word</button><button class="btn two" id="again">Start over</button></div><p class="say" id="wordsay">Low boldness picks the safe word. High boldness takes risks. Neither checks whether the sentence is true, so you always should.</p>
+<details><summary>Do it in Excel, SQL and Python</summary><dl><dt>Excel</dt><dd><code>Ask an assistant to explain a formula, then test it</code></dd><dt>SQL</dt><dd><code>Ask for a query, then check it on a small sample</code></dd><dt>Python</dt><dd><code>Ask for code, then read it line by line</code></dd></dl></details></div></section>
+<section class="band" id="lab"><div><h2>Now ask the questions yourself</h2><p>This is the café's sales table, called <b>sales</b>, and SQL is how analysts everywhere ask a table things. Its columns are day, weekday, drink, cups, price and temp. Write a query and run it. The data is made up, so break anything you like.</p>
+<div class="lab"><ol id="tasks"></ol><div style="display:grid;gap:14px"><label for="sql" id="taskt" style="font-weight:700;font-size:20px"></label><textarea id="sql" spellcheck="false" autocapitalize="off"></textarea><div class="row"><button class="btn" id="run">Run query</button><button class="btn two" id="hint">Show me how</button></div><p id="verdict" aria-live="polite"></p><div class="out" id="out" tabindex="0" aria-label="Query result"></div></div></div></div></section>
+<section class="band" id="plan"><div><h2>Eight weeks, about five hours each</h2><p>Tick things off as you go. Your ticks are saved in this browser.</p><div id="weeks"></div></div></section>
+<section class="band" id="quiz"><div><h2>Check what stuck</h2><div class="quiz"><div style="display:grid;gap:16px;align-content:start"><p id="qn"></p><p id="q"></p><p id="why" aria-live="polite"></p><div><button class="btn" id="qnext" hidden>Next question</button></div></div><div id="opts"></div></div></div></section>
+<section class="band" id="read"><div><h2>Free places to go deeper</h2><ul id="links"></ul></div></section>
+<section class="hero" id="end"><div><h2 id="endh">Look how far the dots have come</h2><div><p id="endp"></p><div class="row" style="margin-top:14px"><button class="btn" id="burst">Throw the beads</button></div></div></div></section>
+</main>
+<footer><span>All the data on this page is made up for practice.</span><a href="#lab">Practice</a><a href="#plan">Plan</a><a href="#quiz">Quiz</a><button class="chip" id="gfx"></button></footer>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="stage.js"></script><script src="learn.js"></script>
+</body></html>
